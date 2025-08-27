@@ -1,0 +1,15 @@
+FROM node:18
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+# Install TypeScript and ts-node globally for running TypeScript directly
+RUN npm install -g typescript ts-node
+
+EXPOSE 3001
+
+CMD ["ts-node", "app.ts"]
